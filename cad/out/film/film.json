@@ -1,0 +1,29 @@
+{
+ "CUBE": 57.0,
+ "PIVOT_X": 30.0,
+ "PIVOT_Z": -57.0,
+ "THETA": 27.5,
+ "TAIL_R": 3.5,
+ "RING_R": 14.5,
+ "RING_TOP": -61.5,
+ "LIFT": 8.622952469519866,
+ "YOKE_X": -58.0,
+ "MDF_Y": -141.0,
+ "ZC": -71.18852376524006,
+ "parts": [
+  "ekran",
+  "korba",
+  "palec",
+  "piasta",
+  "pierscien",
+  "plyta",
+  "plytki",
+  "podstawy",
+  "rama",
+  "silniki",
+  "stojak",
+  "stykowa",
+  "tacka",
+  "telefon"
+ ]
+}

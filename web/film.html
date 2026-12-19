@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot do kostki – przebieg w czasie rzeczywistym</title>
+<style>
+  :root { --alu: #dfe4e8; --ink: #142233; --soft: #52606e; --go: #1b5fd1; font: 16px/1.45 "Avenir Next", "Segoe UI Variable", "Noto Sans", Roboto, system-ui, sans-serif; color: var(--ink); background: var(--alu); }
+  body { margin: 0; padding: 16px; display: grid; gap: 12px; justify-items: center; }
+  canvas { width: min(100%, 1280px); aspect-ratio: 16 / 9; border-radius: 10px; background: #cfd6dc; display: block; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; width: min(100%, 1280px); }
+  button { font: inherit; font-weight: 700; min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1.5px solid var(--go); background: var(--go); color: #fff; }
+  button.ghost { background: transparent; color: var(--ink); border-color: var(--ink); font-weight: 600; }
+  button:disabled { opacity: 0.45; }
+  button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+  label { color: var(--soft); } input { font: inherit; width: 6em; padding: 8px; border: 1.5px solid #bcc6cf; border-radius: 8px; }
+  p { margin: 0; color: var(--soft); max-width: 70ch; }
+  a { color: var(--go); font-weight: 600; }
+</style>
+</head>
+<body>
+<canvas id="out" width="1280" height="720" aria-label="Animacja maszyny układającej kostkę"></canvas>
+<div class="bar">
+  <button id="play" disabled>Wczytuję model…</button>
+  <button id="rec" class="ghost" disabled>Nagraj film</button>
+  <label>Układ kostki nr <input id="seed" type="number" min="1" value="7"></label>
+  <a id="dl" hidden>Pobierz nagranie</a>
+</div>
+<p>Animacja idzie w czasie rzeczywistym: każda czynność trwa tyle, ile przyjmuje model maszyny przy prędkości 100%
+(ćwierć obrotu 150 ms, pół obrotu 220 ms, otwarcie i zamknięcie palców po 100 ms, obrót całej kostki 1,7× dłużej).
+Części to te same modele, które idą do druku. Ruchami steruje ten sam program co prawdziwą maszyną, podłączony do wirtualnego sterownika.</p>
+<script type="module" src="src/film.js"></script>
+</body>
+</html>

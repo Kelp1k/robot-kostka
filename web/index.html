@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dfe4e8">
+<title>Robot do kostki</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header class="top">
+  <h1>Robot do kostki</h1>
+  <p id="link" class="link" data-on="false">niepołączony</p>
+</header>
+
+<ol class="steps" id="steps" aria-label="Etapy">
+  <li data-step="connect">Połącz</li>
+  <li data-step="zero">Ustaw</li>
+  <li data-step="scan">Skanuj</li>
+  <li data-step="solve">Układaj</li>
+</ol>
+
+<main>
+  <section class="stage" aria-label="Podgląd">
+    <canvas id="view" aria-label="Kostka w trzech wymiarach"></canvas>
+    <div id="camwrap" class="camwrap" hidden>
+      <video id="video" playsinline muted></video>
+      <svg id="overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Pola pomiarowe kamery"></svg>
+    </div>
+    <button id="toggleCam" class="chip" type="button" hidden>Pokaż kamerę</button>
+  </section>
+
+  <section class="readout" aria-live="polite">
+    <p id="time" class="time">–</p>
+    <p id="summary" class="summary"></p>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+  </section>
+
+  <p id="message" class="message" role="status"></p>
+
+  <section id="zeroPanel" class="panel" hidden>
+    <h2>Ustaw chwytaki na znaczniki</h2>
+    <p>Palce obu chwytaków mają stać po lewej i prawej stronie (patrząc od telefonu): belki piasty równolegle do słupków z widełkami na ramie. Koryguj przyciskami, potem zatwierdź.</p>
+    <div class="jog" role="group" aria-label="Chwytak dolny">
+      <span>Dolny</span>
+      <button type="button" data-jog="x,-44">−10°</button><button type="button" data-jog="x,-4">−1°</button>
+      <button type="button" data-jog="x,4">+1°</button><button type="button" data-jog="x,44">+10°</button>
+    </div>
+    <div class="jog" role="group" aria-label="Chwytak tylny">
+      <span>Tylny</span>
+      <button type="button" data-jog="y,-44">−10°</button><button type="button" data-jog="y,-4">−1°</button>
+      <button type="button" data-jog="y,4">+1°</button><button type="button" data-jog="y,44">+10°</button>
+    </div>
+  </section>
+
+  <section id="editor" class="panel" hidden>
+    <h2>Naklejki po skanie</h2>
+    <p id="editorHint">Dotknij naklejki, żeby zmienić jej kolor. Obwiedzione są te, których kamera była najmniej pewna.</p>
+    <div id="net" class="net"></div>
+  </section>
+
+  <section id="movesPanel" class="panel" hidden>
+    <h2>Ruchy</h2>
+    <p id="moves" class="moves"></p>
+    <button id="preview" class="chip" type="button">Pokaż ruchy na podglądzie</button>
+  </section>
+
+  <details class="panel settings">
+    <summary>Ustawienia</summary>
+    <label class="row">Prędkość <output id="speedOut">100%</output>
+      <input id="speed" type="range" min="50" max="160" step="5" value="100"></label>
+    <p class="hint">Zacznij od 60–70%. Zwiększaj, dopóki kostka nie zaczyna się ślizgać w palcach.</p>
+    <fieldset class="dirs"><legend>Odwróć kierunek silnika</legend>
+      <label><input type="checkbox" data-dir="1"> obrót dolnego</label>
+      <label><input type="checkbox" data-dir="2"> obrót tylnego</label>
+      <label><input type="checkbox" data-dir="4"> otwieranie dolnego</label>
+      <label><input type="checkbox" data-dir="8"> otwieranie tylnego</label>
+    </fieldset>
+    <button id="rezero" class="chip" type="button">Ustaw chwytaki od nowa</button>
+    <button id="resetQuads" class="chip" type="button">Przywróć domyślne pola kamery</button>
+  </details>
+</main>
+
+<footer class="actions">
+  <button id="secondary" class="btn ghost" type="button" hidden></button>
+  <button id="primary" class="btn" type="button">Połącz z robotem</button>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
